@@ -1,0 +1,41 @@
+.map-layers-controls { position: absolute; z-index: 600; right: 300px; top: 68px; width: 230px; padding: 10px; background: #fffffff2; border: 1px solid #e1e5ea; border-radius: 12px; box-shadow: 0 5px 18px #1b292024; color: #27364b; font-size: 11px; }
+.map-layers-controls label { display: flex; gap: 7px; align-items: center; margin-bottom: 7px; }
+.map-layers-controls select { flex: 1; min-width: 0; padding: 5px; border: 1px solid #d7dce3; border-radius: 6px; color: #27364b; background: white; font: inherit; }
+.map-layers-controls input { accent-color: #d69c00; }
+.map-layers-controls p { margin: 5px 0; line-height: 1.4; color: #596779; }
+.map-layers-buttons { display: flex; flex-wrap: wrap; gap: 5px; }
+.map-layers-buttons button { padding: 5px 7px; border: 1px solid #d7dce3; border-radius: 6px; background: white; color: #27364b; font: inherit; cursor: pointer; }
+.map-layers-controls .map-error { color: #a62828; }
+.province-map-label.leaflet-tooltip { background: #1e2b3bd9; color: #fff6ce; border: 0; border-radius: 4px; padding: 2px 5px; box-shadow: none; font-size: 10px; font-weight: 600; pointer-events: none; }
+.province-label-anchor { pointer-events: none; }
+.cover-actions { display: flex; gap: 6px; }
+.quick-delete { color: #a83636 !important; }
+.planner-workspace [hidden] { display: none !important; }
+.planner-workspace .panel-head { position: relative; }
+.planner-workspace .panel-head .segment-label { padding-right: 34px; }
+.panel-close { border: 0; border-radius: 7px; padding: 0; width: 25px; height: 25px; background: #edf1f4; color: #48596c; font-size: 19px; line-height: 1; }
+.panel-close:hover { background: #dfe6eb; }
+.panel-close-side { position: absolute; right: 20px; top: 20px; z-index: 1; }
+.panel-reopen { position: absolute; z-index: 610; top: 12px; border: 1px solid #e1e5ea; border-radius: 10px; padding: 9px 11px; background: white; box-shadow: 0 5px 18px #1b292024; color: #27364b; font-size: 11px; font-weight: 700; }
+.reopen-days { left: 12px; }
+.reopen-places { right: 12px; }
+.reopen-layers { top: 68px; right: 300px; }
+.planner-workspace.days-collapsed .leaflet-control-zoom { margin-left: 12px !important; margin-top: 58px !important; }
+.planner-workspace.places-collapsed .map-layers-controls, .planner-workspace.places-collapsed .reopen-layers { right: 12px; top: 58px; }
+.map-controls-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 8px; }
+.map-layers-controls { max-height: calc(100% - 80px); overflow-y: auto; }
+.map-key-settings { border-top: 1px solid #e5e9ed; margin-top: 8px; padding-top: 8px; }
+.map-key-settings summary { cursor: pointer; font-weight: 700; line-height: 1.4; }
+.map-key-settings a { color: #305f9a; }
+.map-key-settings form { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin-top: 7px; }
+.map-key-settings form label { width: 100%; margin: 0; }
+.map-key-settings form input { min-width: 0; width: 100%; border: 1px solid #d7dce3; border-radius: 6px; padding: 6px; }
+.map-key-settings form button { border: 1px solid #d7dce3; border-radius: 6px; background: white; padding: 5px 7px; color: #27364b; font: inherit; }
+.maptiler-logo { position: absolute; left: 12px; bottom: 12px; z-index: 600; background: #ffffffd9; border-radius: 5px; padding: 3px; }
+.maptiler-logo img { display: block; width: 85px; }
+@media (max-width: 1050px) { .map-layers-controls { right: 260px; width: 200px; } }
+@media (max-width: 760px) { .map-layers-controls { right: 15px; top: 75px; width: 200px; } .top-context .settings-link.quick-delete { display: flex; font-size: 0; } .top-context .quick-delete svg { width: 17px; height: 17px; } }
+@media (max-width: 500px) { .map-layers-controls { top: 90px; width: 185px; font-size: 10px; } }
+@media (max-width: 1050px) { .reopen-layers { right: 260px; } }
+@media (max-width: 760px) { .planner-workspace .places-panel:not([hidden]) { display: flex; } .reopen-layers { right: 15px; top: 75px; } .planner-workspace:not(.places-collapsed) .map-layers-controls, .planner-workspace:not(.places-collapsed) .reopen-layers { right: 272px; } }
+@media (max-width: 500px) { .planner-workspace .places-panel:not([hidden]) { position: relative; inset: auto; width: auto; min-height: 260px; margin: 0 12px 12px; order: 2; } .planner-workspace:not(.places-collapsed) .map-layers-controls, .planner-workspace:not(.places-collapsed) .reopen-layers { right: 12px; } .planner-workspace.days-collapsed .leaflet-control-zoom { margin-top: 58px !important; } .map-layers-controls { max-height: calc(100% - 100px); } .panel-reopen { padding: 7px; } }
