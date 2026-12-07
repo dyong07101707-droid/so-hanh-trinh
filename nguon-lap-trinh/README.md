@@ -14,3 +14,5 @@ npm run build
 Để xuất bản lên GitHub Pages, chép nội dung thư mục `dist/` vào thư mục gốc của kho và kiểm tra trước khi đẩy lên nhánh xuất bản. Cấu hình đường dẫn gốc hiện là `/so-hanh-trinh/`.
 
 Sổ trực tuyến dùng đường dẫn riêng. Nếu đổi trình duyệt hoặc thiết bị, cần mở bằng đường dẫn riêng tương ứng; không đưa khóa vào mã nguồn hoặc kho công khai. Phần lưu lịch trình dùng kiểm tra phiên bản để tránh ghi đè thay đổi từ cửa sổ khác. Nút sao lưu ở giao diện lập lịch xuất lịch trình; nút sao lưu trong phần sổ cũ xuất nội dung và ảnh của sổ cũ.
+
+Người mở trang công khai mà không có đường dẫn riêng có thể tự tạo lịch trình của mình, được lưu trong trình duyệt trên thiết bị đó. Chế độ này không đồng bộ giữa các thiết bị; người dùng có thể xuất và nhập tệp sao lưu. Nội dung sổ, cẩm nang và album cá nhân không được công khai trong chế độ khách.

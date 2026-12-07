@@ -24,7 +24,7 @@ export function isPlannerState(value: unknown): value is PlannerState {
 }
 
 // The existing book uses this same fragment and browser storage. Never log or send it in a URL.
-export function accessFromBrowser(): string {
+export function accessFromBrowser(): string | null {
   const fragment = new URLSearchParams(window.location.hash.slice(1));
   const fromLink = fragment.get('key');
   let saved = '';
@@ -34,7 +34,8 @@ export function accessFromBrowser(): string {
     try { localStorage.setItem('journey-access', fromLink); } catch { /* link still works for this session */ }
     history.replaceState(null, '', location.pathname + location.search);
   }
-  if (!validKey(key)) throw new Error('Cần mở bằng đường dẫn riêng của Sổ Hành Trình để sử dụng.');
+  if (!key) return null;
+  if (!validKey(key)) throw new Error('Đường dẫn riêng không hợp lệ. Hãy kiểm tra lại đường dẫn.');
   return key;
 }
 
