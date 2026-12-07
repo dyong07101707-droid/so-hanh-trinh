@@ -30,14 +30,30 @@ export function accessFromBrowser(): string | null {
   let saved = '';
   try { saved = localStorage.getItem('journey-access') || ''; } catch { /* storage may be unavailable */ }
   const key = fromLink || saved;
-  if (fromLink && validKey(fromLink)) {
-    try { localStorage.setItem('journey-access', fromLink); } catch { /* link still works for this session */ }
-    history.replaceState(null, '', location.pathname + location.search);
-  }
   if (!key) return null;
   if (!validKey(key)) throw new Error('Đường dẫn riêng không hợp lệ. Hãy kiểm tra lại đường dẫn.');
   return key;
 }
+
+export function rememberAccess(key: string): void {
+  if (!validKey(key)) throw new Error('Đường dẫn riêng không hợp lệ.');
+  try { localStorage.setItem('journey-access', key); }
+  catch { throw new Error('Trình duyệt không cho phép ghi nhớ đường dẫn riêng. Hãy cho phép lưu dữ liệu trang web rồi thử lại.'); }
+  if (new URLSearchParams(window.location.hash.slice(1)).has('key')) history.replaceState(null, '', location.pathname + location.search);
+}
+
+export function keyFromShortcut(contents: string): string {
+  if (contents.length > 65536) throw new Error('Tệp đường dẫn quá lớn.');
+  const raw = contents.match(/^URL\s*=\s*(.+)$/im)?.[1]?.trim() || contents.trim();
+  try {
+    const url = new URL(raw);
+    const key = new URLSearchParams(url.hash.slice(1)).get('key') || '';
+    if (url.protocol === 'https:' && url.hostname === 'dyong07101707-droid.github.io' && url.pathname.startsWith('/so-hanh-trinh/') && validKey(key)) return key;
+  } catch { /* show the same message for any invalid input */ }
+  throw new Error('Đây không phải tệp hoặc đường dẫn riêng hợp lệ của Sổ Hành Trình.');
+}
+
+export class BookAccessError extends Error {}
 
 async function request(key: string, method: 'GET'|'POST', payload?: unknown): Promise<Record<string, unknown>> {
   if (!validKey(key)) throw new Error('Đường dẫn riêng không hợp lệ.');
@@ -45,6 +61,7 @@ async function request(key: string, method: 'GET'|'POST', payload?: unknown): Pr
   if (body && new TextEncoder().encode(body).byteLength > 950000) throw new Error('Dữ liệu lịch trình quá lớn để lưu. Hãy xuất bản sao và giảm số ảnh bìa trước khi thử lại.');
   const response = await fetch(endpoint, { method, headers: { 'x-book-key': key, ...(body ? { 'Content-Type': 'application/json' } : {}) }, body, cache: 'no-store' });
   const result: unknown = await response.json();
+  if (response.status === 403) throw new BookAccessError('Đường dẫn riêng này không còn hợp lệ. Hãy chọn lối mở riêng mới để vào sổ.');
   if (!response.ok) throw new Error(isObject(result) && typeof result.error === 'string' ? result.error : 'Không kết nối được nơi lưu trữ.');
   if (!isObject(result)) throw new Error('Máy chủ trả về dữ liệu không hợp lệ.');
   return result;

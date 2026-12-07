@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { isPlannerState, loadPlanner, savePlanner } from '../src/cloudStore.ts';
+import { isPlannerState, loadPlanner, savePlanner, keyFromShortcut, accessFromBrowser, rememberAccess, BookAccessError } from '../src/cloudStore.ts';
 
 const key='a'.repeat(64);
 const empty={version:1,trips:[]};
@@ -33,4 +33,23 @@ test('rejects an oversized planner before sending',async()=>{
   const cover='data:image/jpeg;base64,'+'a'.repeat(350000);
   const state={version:1,trips:[0,1,2].map(i=>({...trip,id:'trip-'+i,cover}))};
   await assert.rejects(savePlanner(key,3,state),/quá lớn/);assert.equal(calls,0);
+});
+test('reads only a valid shortcut from the expected website',()=>{
+  const url='https://dyong07101707-droid.github.io/so-hanh-trinh/#key='+key;
+  assert.equal(keyFromShortcut('[InternetShortcut]\r\nURL='+url+'\r\n'),key);
+  assert.throws(()=>keyFromShortcut(url.replace('dyong07101707-droid.github.io','invalid.example')),/không phải/);
+  assert.throws(()=>keyFromShortcut('URL=garbage'),/không phải/);
+});
+test('a link is not stored before successful validation',()=>{
+  let stored='b'.repeat(64),urlChanged=false;
+  globalThis.localStorage={getItem:()=>stored,setItem:(_,v)=>{stored=v}};
+  globalThis.window={location:{hash:'#key='+key}};
+  globalThis.location={pathname:'/so-hanh-trinh/',search:''};
+  globalThis.history={replaceState:()=>{urlChanged=true}};
+  assert.equal(accessFromBrowser(),key);assert.equal(stored,'b'.repeat(64));assert.equal(urlChanged,false);
+  rememberAccess(key);assert.equal(stored,key);assert.equal(urlChanged,true);
+});
+test('unauthorized book access is identifiable for recovery',async()=>{
+  globalThis.fetch=async()=>Response.json({error:'Đường dẫn không hợp lệ.'},{status:403});
+  await assert.rejects(loadPlanner(key),BookAccessError);
 });
