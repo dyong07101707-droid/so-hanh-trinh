@@ -1,0 +1,35 @@
+<!doctype html><meta charset="utf-8"><title>Nghiệm thu bản đồ – dữ liệu giả lập</title><style>body{font:14px system-ui;background:#edf2f6;margin:10px}iframe{border:1px solid #b8c4d1;display:block}pre{white-space:pre-wrap;max-height:250px;overflow:auto}</style><h1 id="summary">RUNNING</h1><p>QA · dữ liệu giả lập, không phải địa điểm của anh Dương.</p><pre id="log"></pre><script>
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));const wait=async(f,ms=30000)=>{const end=Date.now()+ms;while(Date.now()<end){try{if(f())return}catch{}await sleep(60)}throw Error('timeout')};let ok=0,fail=0;const ck=(v,s)=>{v?ok++:fail++;log.textContent+=(v?'PASS ':'FAIL ')+s+'\n';summary.textContent=ok+' PASS / '+fail+' FAIL'};
+const date='2027-01-01',key='hanh-trinh-visitor-v1',original=localStorage.getItem(key),privateKey=localStorage.getItem('journey-access');
+if(privateKey)throw Error('Không chạy QA trong phiên có sổ riêng');
+const base={id:'qa-trip',name:'QA BẢN ĐỒ (giả lập)',destination:'DỮ LIỆU QA',start:date,end:date,activities:['food','coffee','checkin',undefined].map((category,i)=>({id:'qa'+i,title:'Điểm QA '+i,date,time:'',address:'Địa chỉ giả lập',note:'Chỉ kiểm thử',lat:11.94+i*.012,lng:108.42+i*.008,...(category?{category}:{})})),expenses:[]};
+const dataset={revision:1,state:{version:1,trips:[base]}};
+(async()=>{for(const width of [1200,390,360]){
+ localStorage.setItem(key,JSON.stringify(dataset));
+ const f=document.createElement('iframe');f.width=width;f.height=width<500?790:820;const loaded=new Promise(r=>f.onload=r);f.src='/so-hanh-trinh/';document.body.append(f);await loaded;
+ const w=f.contentWindow,d=()=>f.contentDocument,q=s=>d().querySelector(s),all=s=>[...d().querySelectorAll(s)];
+ await wait(()=>q('.trip-card'));
+ q('.trip-card').click();await wait(()=>q('.map-category-bar select')&&all('.place-category-marker').length===4);
+ const prefix=width+'px ';const categoryButtons=()=>all('.map-category-controls button');const filter=label=>categoryButtons().find(b=>b.textContent.includes(label));
+ ck(all('.place-category-marker').length===4,prefix+'4 ghim tất cả');ck(all('.place-category-marker.food').length===1&&all('.place-category-marker.coffee').length===1&&all('.place-category-marker.checkin').length===1&&all('.place-category-marker.other').length===1,prefix+'4 nhóm ghim riêng');
+ for(const [label,className] of [['Ăn uống','food'],['Cà phê','coffee'],['Tham quan','checkin'],['Chưa phân loại','other']]){const select=q('.map-category-bar select');select.value=className;select.dispatchEvent(new w.Event('change',{bubbles:true}));await wait(()=>all('.place-category-marker').length===1);ck(!!q('.place-category-marker.'+className)&&filter(label).getAttribute('aria-pressed')==='true',prefix+'lọc '+label)}
+ filter('Tất cả').click();await wait(()=>all('.place-category-marker').length===4);
+ // Open the place list on mobile, then inspect the real link without launching navigation.
+ if(q('#places-panel').hidden){const reopen=q('.reopen-places').getBoundingClientRect(),pick=q('.map-pick-controls').getBoundingClientRect();ck(reopen.top>=pick.bottom-1,prefix+'nút danh sách không đè nút bản đồ');q('.reopen-places').click();}else ck(true,prefix+'danh sách desktop có sẵn');
+ await wait(()=>q('.place-directions'));
+ ck(all('#places-panel .place').length===4,prefix+'danh sách 4 điểm');if(width<500)ck(q('#places-panel').getBoundingClientRect().top<q('#days-panel').getBoundingClientRect().top,prefix+'danh sách ngay dưới bản đồ');else ck(true,prefix+'danh sách desktop bên phải');
+ const link=q('.place-directions'),url=new URL(link.href);ck(url.host==='www.google.com'&&url.pathname==='/maps/dir/'&&url.searchParams.get('destination')==='11.94,108.42'&&!url.searchParams.has('origin'),prefix+'dẫn đường đúng GPS đích');
+ filter('Cà phê').click();await wait(()=>all('#places-panel .place').length===1);ck(all('#places-panel .place').length===1,prefix+'danh sách đồng bộ lọc');filter('Tất cả').click();
+ // Stub the browser GPS API inside isolated QA iframe, no location/permissions collected.
+ let received,cleared=0;Object.defineProperty(w.navigator,'geolocation',{configurable:true,value:{watchPosition(cb){received=cb;setTimeout(()=>cb({coords:{latitude:11.95,longitude:108.43,accuracy:6}}),20);return 17},clearWatch(n){if(n===17)cleared++}}});
+ 
+ const gps=()=>all('.map-location-controls button')[0];gps().click();await wait(()=>q('.map-location-controls button[aria-pressed=true]')&&d().body.textContent.includes('±6 m'));
+ ck(d().body.textContent.includes('±6 m'),prefix+'GPS fix hiển thị chính xác ước tính');
+ received({coords:{latitude:11.96,longitude:108.44,accuracy:9}});await wait(()=>d().body.textContent.includes('±9 m'));ck(true,prefix+'GPS cập nhật');gps().click();await wait(()=>d().body.textContent.includes('Đã tắt GPS'));ck(cleared===1,prefix+'Tắt GPS dừng watcher');
+ ck(JSON.stringify(JSON.parse(localStorage.getItem(key)))===JSON.stringify(dataset),prefix+'không ghi dữ liệu từ lọc/GPS');
+ ck(d().documentElement.scrollWidth<=width+2,prefix+'không tràn ngang');ck(q('.topbar').getBoundingClientRect().bottom+1>=q('.top-actions').getBoundingClientRect().bottom,prefix+'thanh đầu trang không chồng lấn');
+ if(width!==360)f.remove();else {f.id='qa-last-view';}
+}
+summary.textContent='DONE '+ok+' PASS / '+fail+' FAIL'
+})().catch(e=>{summary.textContent='ERROR '+ok+' PASS / '+fail+' FAIL '+e.message;log.textContent+=e.stack}).finally(()=>{if(original===null)localStorage.removeItem(key);else localStorage.setItem(key,original)});
+</script>
