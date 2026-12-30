@@ -53,3 +53,11 @@ test('unauthorized book access is identifiable for recovery',async()=>{
   globalThis.fetch=async()=>Response.json({error:'Đường dẫn không hợp lệ.'},{status:403});
   await assert.rejects(loadPlanner(key),BookAccessError);
 });
+
+test('priority is optional, boolean and preserved through guarded planner saves',async()=>{
+ const activity={id:'a-1',title:'Điểm mẫu',date:'2026-12-01',time:'09:00',address:'',note:'',lat:11.9,lng:108.4};
+ const make=(a)=>({version:1,trips:[{...trip,activities:[a]}]});
+ assert(isPlannerState(make(activity)));assert(isPlannerState(make({...activity,priority:false})));assert(!isPlannerState(make({...activity,priority:'yes'})));
+ const saved=make({...activity,priority:true});globalThis.fetch=async(_url,init)=>{assert.equal(init.method,'POST');assert.deepEqual(JSON.parse(init.body).content.planner,saved);return Response.json({revision:4})};
+ assert.deepEqual((await savePlanner(key,3,saved)).state,saved);
+});

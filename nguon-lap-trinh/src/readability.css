@@ -98,3 +98,23 @@
 .entry-modal-close{flex-shrink:0;width:42px;height:42px;border:1px solid #dae3eb;background:#f0f4f8;color:#29445f;border-radius:12px;font-size:25px;line-height:1;cursor:pointer;display:grid;place-items:center}
 .entry-modal-close:hover:not(:disabled){background:#e1eaf2}.entry-modal-close:focus-visible{outline:3px solid #7594d5;outline-offset:2px}.entry-modal-close:disabled{opacity:.4;cursor:not-allowed}
 @media(max-width:500px){.entry-modal .entry-modal-header{padding:13px 25px 10px}.entry-modal-close{width:44px;height:44px}}
+/* Selected/priority markers are not resized by transforms: Leaflet owns marker positioning. */
+.place-category-marker.selected-pin{border:3px solid white!important;box-shadow:0 0 0 4px #1b66d5,0 0 0 9px #f8d253c9,0 5px 18px #132d55aa!important;outline:2px solid #fff;outline-offset:4px}
+.place-category-marker.selected-pin span{font-size:20px}
+.place-category-marker.priority-pin::after{content:'★';position:absolute;right:-7px;top:-7px;display:grid;place-items:center;background:#ffe49b;border:1px solid #ad7625;border-radius:50%;color:#85500b;font-size:13px;font-weight:800;width:20px;height:20px;box-shadow:0 2px 4px #14284040}
+.planner-workspace .place-list .place.selected-place{background:#eef5ff;border-left:3px solid #2169c1;border-radius:8px}
+.planner-workspace .place-list .place-actions-inline .view-pin[aria-pressed=true]{background:#dbeafe;border:1px solid #84b3eb;padding:5px 8px;border-radius:8px;color:#124e91}
+.place-title-meta{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.priority-star{flex:0 0 auto!important;width:34px;height:34px;display:grid;place-items:center;background:#fff8e4;border:1px solid #e4d5a8;border-radius:9px;color:#a76e13;font-size:23px;font-weight:750;line-height:1;margin:0;padding:0;cursor:pointer}
+.priority-star[aria-pressed=true]{background:#ffe3a0;color:#8c5207;border-color:#c78f31;box-shadow:0 0 0 1px #c78f3133 inset}
+.activity-meta .priority-star{width:32px;height:32px;font-size:21px}
+.place-filter-row{display:flex;align-items:center;gap:6px;padding-right:10px;flex-shrink:0}
+.place-filter-row .place-filter-select{flex:1;min-width:0;padding-right:0}
+.priority-filter{white-space:nowrap;flex-shrink:0;min-height:36px;padding:5px 8px;border:1px solid #e4d5a8;border-radius:8px;background:#fff8e4;color:#85500b;font-weight:750;font-size:13px;cursor:pointer}
+.priority-filter[aria-pressed=true]{background:#ffe49e;border-color:#bc842d;box-shadow:0 0 0 1px #bc842d inset}
+.map-tile-warning{position:absolute;z-index:620;top:50%;left:50%;transform:translate(-50%,-50%);max-width:min(340px,85%);padding:10px 12px;border-radius:10px;background:#fff9e6;border:1px solid #dba94d;color:#5c461a;box-shadow:0 4px 18px #17283d30;display:flex;align-items:center;gap:9px;font-size:12px;line-height:1.4}
+.map-tile-warning button{background:#fff;border:1px solid #d3b572;border-radius:6px;padding:7px;font-size:12px;white-space:nowrap;color:#61480d}
+@media(max-width:900px){.map-canvas .leaflet-container{scroll-margin-top:125px}.map-category-bar{max-width:calc(100% - 18px);width:max-content}.priority-star{min-width:40px;min-height:40px}.map-priority-filter{min-height:34px;padding:4px 6px}}
+.planner-workspace .place-list .place .priority-star{background:#fff8e4;border:1px solid #e4d5a8;color:#a76e13;border-radius:9px;padding:0;font-size:23px;display:grid;place-items:center}
+.planner-workspace .place-list .place .priority-star[aria-pressed=true]{background:#ffe3a0;color:#8c5207;border-color:#c78f31}
+@media(max-width:900px){.map-canvas.pin-popup-open .reopen-layers,.map-canvas.pin-popup-open .reopen-places{visibility:hidden}}
