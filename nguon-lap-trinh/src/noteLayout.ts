@@ -11,3 +11,6 @@ export function notePreview(note:string, max=115):string {
 export function noteHighlights(note:string):string[]{
   return noteLines(note).filter(s=>/^(Đánh giá|Giờ tham khảo):? /.test(s)).map(s=>s.length>80?s.slice(0,77)+'…':s).slice(0,2);
 }
+
+/** Reuse the exact hours from the existing note; never infer opening hours. */
+export function referenceHours(note:string):string|undefined {return noteLines(note).find(line=>/^Giờ tham khảo:?\s/i.test(line.trim()))?.trim()}

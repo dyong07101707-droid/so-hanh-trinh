@@ -113,3 +113,13 @@
 @media(min-width:901px) and (max-width:1050px){.map-gps-shortcut{left:320px}}
 @media(max-width:900px){.journey-day-map .route-map-legend{width:min(370px,calc(100% - 20px));bottom:55px}.map-gps-shortcut{left:10px;top:88px}.map-gps-shortcut button{width:39px;height:39px}}
 @media(max-width:400px){.route-legend-head b{font-size:15px}.journey-day-map .route-map-legend{padding:8px 10px}}
+
+/* Route legend at the top of the map. The toolbar follows its actual height. */
+.journey-day-map .map-top-stack{position:absolute;z-index:650;top:12px;left:50%;transform:translateX(-50%);width:min(390px,calc(100% - 680px));min-width:238px;display:flex;flex-direction:column;align-items:center;gap:7px;pointer-events:none}
+.journey-day-map .map-top-stack>*{pointer-events:auto}
+.journey-day-map .map-top-stack .route-map-legend{position:relative;left:auto;top:auto;bottom:auto;transform:none;width:100%;min-width:0;max-width:none}
+.journey-day-map .map-top-stack .map-pick-controls{position:relative;top:auto;left:auto;right:auto;transform:none;max-width:100%;width:100%;flex-wrap:wrap;justify-content:center;z-index:auto}
+.journey-day-map .map-top-stack .place-search{position:relative;left:auto;top:auto;transform:none;width:100%;max-height:250px;overflow:auto}
+.journey-day-map .place-reference-hours{display:block;color:#326349;background:#eaf3ec;border:1px solid #d5e8d9;border-radius:7px;font-size:12px;font-weight:650;line-height:1.5;padding:5px 7px;margin:7px 0;overflow-wrap:anywhere}
+@media(max-width:900px){.journey-day-map .map-top-stack{left:48px;right:10px;transform:none;width:auto;max-width:none;min-width:0;top:12px}.journey-day-map .map-top-stack .map-pick-controls{justify-content:flex-start}.journey-day-map .map-canvas .reopen-layers,.journey-day-map .map-canvas .map-layers-controls{top:164px!important}.journey-day-map .map-canvas:has(.place-search) .reopen-layers{visibility:hidden}}
+@media(max-width:400px){.journey-day-map .map-top-stack .map-pick-controls button{font-size:10px;padding:7px}.route-legend-actions button{font-size:11px;padding:5px 6px}}
