@@ -4,12 +4,12 @@ import type { Activity } from './Workspace';
 import type { TravelProfile } from './placeMeta';
 import { motorcycleLegs } from './motorcycleRoute';
 
-export type RouteResult = { key: string; points: [number, number][]; km: number; seconds: number };
+export type RouteResult = { key: string; profile:TravelProfile; points: [number, number][]; km: number; seconds: number };
 export function routeStops(activities: Activity[]) { return activities.filter(a=>a.lat!==null && a.lng!==null).map((a,i)=>({a,i})).sort((x,y)=>x.a.date.localeCompare(y.a.date)||x.i-y.i).map(x=>x.a); }
 export function routeKey(stops: Activity[]) { return JSON.stringify(stops.map(a=>[a.id,a.lat,a.lng,a.date])); }
 export function straightKm(stops: Activity[]) { let km=0; for(let i=1;i<stops.length;i++){const a=stops[i-1],b=stops[i];const r=Math.PI/180,dLat=(b.lat!-a.lat!)*r,dLng=(b.lng!-a.lng!)*r;const h=Math.sin(dLat/2)**2+Math.cos(a.lat!*r)*Math.cos(b.lat!*r)*Math.sin(dLng/2)**2;km+=12742*Math.asin(Math.min(1,Math.sqrt(h)));} return km; }
 export function RouteControls({ activities, apiKey, route, onRoute, profile, onProfile }: { activities: Activity[]; apiKey: string; route: RouteResult | null; onRoute: (route: RouteResult | null) => void; profile:TravelProfile; onProfile:(profile:TravelProfile)=>void }) {
-  const stops = useMemo(()=>routeStops(activities),[activities]); const key=routeKey(stops); const current=route?.key===key?route:null;
+  const stops = useMemo(()=>routeStops(activities),[activities]); const key=routeKey(stops); const current=route?.profile===profile&&route.key===key?route:null;
   const [loading,setLoading]=useState(false);const [message,setMessage]=useState('');const legs=useMemo(()=>motorcycleLegs(activities),[activities]);
   async function calculate(){
     if(profile==='motorcycle')return;
@@ -21,7 +21,7 @@ export function RouteControls({ activities, apiKey, route, onRoute, profile, onP
       if(!Array.isArray(legs)||!Number.isFinite(summary?.totalLength)||!Number.isFinite(summary?.totalTime)) throw new Error('Dữ liệu tuyến đường không hợp lệ.');
       const coordinates=legs.flatMap(leg=>leg.geometry).filter(p=>Array.isArray(p)&&p.length>=2&&Number.isFinite(p[0])&&Number.isFinite(p[1])&&Math.abs(p[0])<=180&&Math.abs(p[1])<=90).map(p=>[p[1],p[0]] as [number,number]);
       if(coordinates.length<2) throw new Error('Không có hình dạng tuyến đường.');
-      onRoute({key,points:coordinates,km:summary.totalLength,seconds:summary.totalTime});setMessage('Đã tính tuyến theo đường.');
+      onRoute({key,profile,points:coordinates,km:summary.totalLength,seconds:summary.totalTime});setMessage('Đã tính tuyến theo đường.');
     } catch(error) {setMessage(error instanceof ServiceError && error.res.status===403?'Không thể dùng khóa hoặc đã hết hạn mức MapTiler.':'Không tìm được tuyến đường. Hãy thử phương tiện hoặc địa điểm khác.');}finally{setLoading(false)}
   }
   return <section className="route-controls">
