@@ -123,3 +123,5 @@
 .journey-day-map .place-reference-hours{display:block;color:#326349;background:#eaf3ec;border:1px solid #d5e8d9;border-radius:7px;font-size:12px;font-weight:650;line-height:1.5;padding:5px 7px;margin:7px 0;overflow-wrap:anywhere}
 @media(max-width:900px){.journey-day-map .map-top-stack{left:48px;right:10px;transform:none;width:auto;max-width:none;min-width:0;top:12px}.journey-day-map .map-top-stack .map-pick-controls{justify-content:flex-start}.journey-day-map .map-canvas .reopen-layers,.journey-day-map .map-canvas .map-layers-controls{top:164px!important}.journey-day-map .map-canvas:has(.place-search) .reopen-layers{visibility:hidden}}
 @media(max-width:400px){.journey-day-map .map-top-stack .map-pick-controls button{font-size:10px;padding:7px}.route-legend-actions button{font-size:11px;padding:5px 6px}}
+
+.search-result-actions{display:flex;flex-direction:column;gap:6px;padding:7px 0;border-top:1px solid #dfe9e4}.search-result-actions a{color:#245d46;font-weight:700}.search-result-actions .place-add{min-height:34px}.place-results button small{font-size:11px;color:#536e62}
