@@ -131,3 +131,26 @@
 .missing-gps{display:flex;flex-wrap:wrap;align-items:center;gap:5px;margin:7px 0;font-size:12px;line-height:1.4}
 .missing-gps span{font-weight:750;color:#885b20;background:#fff0d7;border:1px solid #ecd5ac;border-radius:6px;padding:4px 6px}
 .journey-day-map .missing-gps button{border:1px solid #9cbfdb;border-radius:7px;background:#eff6ff;color:#17578b;padding:5px 7px;font-size:12px;font-weight:700}
+
+/* Navigation strip: distance and place tools leave the map unobstructed. */
+.journey-day-nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"days tools vehicle";gap:8px;overflow:visible;white-space:normal;isolation:isolate}
+.journey-day-tabs{grid-area:days;display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0}
+.journey-day-tabs>button{white-space:nowrap}
+.journey-day-nav .journey-vehicle{grid-area:vehicle;grid-row:auto;grid-column:auto;margin:0}
+.journey-map-tools{grid-area:tools;position:relative;display:flex;align-items:center;justify-content:center;gap:6px;min-width:0;flex-wrap:wrap}
+.journey-map-tools .route-map-legend{position:relative;min-width:0;max-width:100%;flex:1 1 285px;margin:0;padding:5px 9px;background:#e9f3ed;border:1px solid #bfd8c9;border-radius:10px;color:#244c3d}
+.journey-map-tools .route-legend-head{gap:8px}.journey-map-tools .route-legend-head b{font-size:15px}.journey-map-tools .route-legend-head span,.journey-map-tools .route-legend-head small{font-size:10px}
+.journey-map-tools .route-legend-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:4px}.journey-map-tools .route-legend-actions button{padding:5px 7px;font-size:11px}
+.journey-map-tools .route-legend-actions .legend-calculate{background:#265e49;color:white;border-color:#265e49}
+.journey-map-tools .map-pick-controls{position:static;transform:none;max-width:none;display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:5px;flex:0 1 auto}
+.journey-map-tools .map-pick-controls button{display:flex;align-items:center;justify-content:center;gap:5px;white-space:nowrap;padding:8px 9px;font-size:11px;box-shadow:none;border-color:#caddd2;border-radius:9px;color:#31594a}
+.journey-map-tools .place-search{position:absolute;top:calc(100% + 8px);left:50%;transform:translateX(-50%);width:min(380px,100%);max-height:min(340px,45dvh);z-index:80}
+.journey-map-tools .search-panel-head button{padding:4px 9px}.journey-map-tools .map-pick-hint{white-space:normal;font-size:12px;line-height:1.4}
+.journey-day-nav .route-dialog .route-controls{border:0;background:#f6f8fb;padding:12px 16px 16px}
+.journey-day-nav .route-dialog button{white-space:normal}
+@media(min-width:901px){.app-shell.is-detail:has(.journey-day-nav){display:flex;flex-direction:column;height:100dvh;min-height:0}.app-shell.is-detail:has(.journey-day-nav)>.topbar,.app-shell.is-detail:has(.journey-day-nav)>.detail-nav,.journey-day-nav{flex-shrink:0}.journey-day-map.planner-workspace{height:auto;flex:1;min-height:0}}
+@media(max-width:1350px){.journey-day-nav{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"days vehicle" "tools tools";gap:6px}.journey-map-tools{justify-content:center}.journey-map-tools .route-map-legend{flex:0 1 440px}}
+@media(max-width:600px){.journey-day-nav{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"days days" "tools tools" "vehicle vehicle";gap:5px;padding:7px 9px}.journey-day-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.journey-day-tabs>button:first-child{grid-column:1/-1;grid-row:auto;justify-self:start}.journey-day-tabs>button{white-space:normal;font-size:12px}.journey-day-nav .journey-vehicle{justify-self:stretch;justify-content:flex-end;gap:7px}.journey-map-tools .route-map-legend{flex:1 1 100%;padding:5px 8px}.journey-map-tools .route-legend-actions{display:grid}.journey-map-tools .map-pick-controls{flex:1 1 100%;justify-content:flex-start}.journey-map-tools .map-pick-controls button{font-size:11px;min-height:34px}.journey-map-tools .place-search{width:100%;max-height:45dvh}.journey-day-map .map-canvas .reopen-layers,.journey-day-map .map-canvas .map-layers-controls{top:94px!important}}
+
+@media(min-width:1351px){.journey-map-tools .route-map-legend{max-width:470px}}
+@media(max-width:600px){.journey-day-nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:none}.journey-day-tabs{display:contents}.journey-day-tabs>button:first-child{grid-column:1;grid-row:1;justify-self:stretch}.journey-day-tabs>button:not(:first-child){grid-row:2;grid-column:auto}.journey-day-nav .journey-vehicle{grid-area:auto;grid-row:1;grid-column:2/-1}.journey-map-tools{grid-area:auto;grid-row:3;grid-column:1/-1}}
