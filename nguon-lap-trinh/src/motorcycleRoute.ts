@@ -1,10 +1,11 @@
 import type { Activity } from './Workspace';
 import { hasCoordinates } from './placeMeta.ts';
+import {sortItinerary} from './itinerary.ts';
 export type MotorcycleLeg = {date:string;part:number;from:string;to:string;url:string};
 export function motorcycleLegs(activities:Activity[]):MotorcycleLeg[]{
  const dates=[...new Set(activities.map(a=>a.date))].sort();
  return dates.flatMap(date=>{
-   const points=activities.filter(a=>a.date===date&&hasCoordinates(a));
+   const points=sortItinerary(activities).filter(a=>a.date===date&&hasCoordinates(a));
    const out:MotorcycleLeg[]=[];
    // Maximum 3 intermediate waypoints in mobile browsers. Leave the shared
    // boundary point in two consecutive chunks so no segment is skipped.

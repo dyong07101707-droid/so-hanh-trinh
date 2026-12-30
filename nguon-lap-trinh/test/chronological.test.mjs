@@ -1,0 +1,6 @@
+
+import {test} from 'node:test';import assert from 'node:assert/strict';
+import {sortItinerary,chronologicalTrip,scheduleSavedPlace,moveToDay} from '../src/itinerary.ts';
+const a=(id,date,time)=>({id,title:id,date,time,lat:11.9,lng:108.4,address:'',note:''});
+test('chronological order corrects legacy appended early place, blanks last, ties stable',()=>{const v=[a('morning','2027-01-01','07:30'),a('lunch','2027-01-01','12:00'),a('day2','2027-01-02','08:00'),a('blank','2027-01-01',''),a('added','2027-01-01','05:00'),a('same','2027-01-01','07:30')];const old=v.map(x=>x.id);assert.deepEqual(sortItinerary(v).map(x=>x.id),['added','morning','same','lunch','blank','day2']);assert.deepEqual(v.map(x=>x.id),old)});
+test('adding saved place at 05:00 puts it first, change date/clock yields sorted order',()=>{const t={id:'t',name:'mẫu',destination:'',start:'2027-01-01',end:'2027-01-03',activities:[a('a','2027-01-01','08:00'),a('b','2027-01-02','07:00')],savedPlaces:[a('c','','')],expenses:[]};const next=scheduleSavedPlace(t,a('c','2027-01-01','05:00'));assert.deepEqual(next.activities.map(i=>i.id),['c','a','b']);assert.equal(next.savedPlaces.length,0);assert.deepEqual(chronologicalTrip({...next,activities:moveToDay(next.activities,'c','2027-01-02')}).activities.map(i=>i.id),['a','c','b'])});

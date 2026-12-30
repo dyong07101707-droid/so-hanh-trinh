@@ -3,10 +3,11 @@ import { routing, ServiceError } from '@maptiler/client';
 import type { Activity } from './Workspace';
 import type { TravelProfile } from './placeMeta';
 import { motorcycleLegs } from './motorcycleRoute';
+import {sortItinerary} from './itinerary';
 import { motorcycleRoad, type RoadLeg } from './motorcycleRoad';
 
 export type RouteResult = { key: string; profile:TravelProfile; points: [number, number][]; km: number; seconds: number; legs?:RoadLeg[] };
-export function routeStops(activities: Activity[]) { return activities.filter(a=>a.lat!==null && a.lng!==null).map((a,i)=>({a,i})).sort((x,y)=>x.a.date.localeCompare(y.a.date)||x.i-y.i).map(x=>x.a); }
+export function routeStops(activities: Activity[]) { return sortItinerary(activities).filter(a=>a.lat!==null && a.lng!==null); }
 export function routeKey(stops: Activity[]) { return JSON.stringify(stops.map(a=>[a.id,a.lat,a.lng,a.date])); }
 export function straightKm(stops: Activity[]) { let km=0; for(let i=1;i<stops.length;i++){const a=stops[i-1],b=stops[i];const r=Math.PI/180,dLat=(b.lat!-a.lat!)*r,dLng=(b.lng!-a.lng!)*r;const h=Math.sin(dLat/2)**2+Math.cos(a.lat!*r)*Math.cos(b.lat!*r)*Math.sin(dLng/2)**2;km+=12742*Math.asin(Math.min(1,Math.sqrt(h)));} return km; }
 export function RouteControls({ activities, apiKey, route, onRoute, profile, dayLabel, routeHidden }: { activities: Activity[]; apiKey: string; route: RouteResult | null; onRoute: (route: RouteResult | null) => void; profile:TravelProfile; dayLabel:string; routeHidden:boolean }) {
