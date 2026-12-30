@@ -1,0 +1,85 @@
+
+/* Day-first itinerary, restrained elevation and accessible, responsive cards. */
+.journey-overview,.journey-costs{max-width:1180px;margin:auto;padding:28px clamp(16px,4vw,48px) 52px;color:#203c49}
+.journey-enter{animation:journey-reveal .4s cubic-bezier(.18,.7,.2,1) both}
+@keyframes journey-reveal{from{opacity:0;filter:blur(5px);transform:translateY(5px)}to{opacity:1;filter:blur(0);transform:translateY(0)}}
+.journey-intro{display:flex;justify-content:space-between;align-items:end;gap:20px;padding:10px 0 20px;border-bottom:1px solid #ccdcd7}
+.journey-eyebrow{color:#47766a;font-size:11px;letter-spacing:.15em;font-weight:800;margin:0 0 8px}
+.journey-intro h1{font-size:clamp(25px,4vw,42px);margin:0 0 6px;line-height:1.15;letter-spacing:-.04em;color:#173e37}
+.journey-intro p:last-child{font-size:14px;color:#526e70;margin:0}
+.journey-intro-count{display:flex;gap:22px;flex-shrink:0}
+.journey-intro-count>div{display:grid;text-align:center;gap:4px}
+.journey-intro-count strong{font-size:27px;line-height:1;font-variant-numeric:tabular-nums;color:#24594c}
+.journey-intro-count span{font-size:12px;color:#526c65;white-space:nowrap}
+.journey-hint{font-size:13px;line-height:1.6;color:#576c6a;margin:14px 0}
+.journey-day-list{display:grid;gap:20px}
+.glow-card{transition:box-shadow .2s,border-color .2s,transform .2s,background .2s}
+@media(hover:hover){.glow-card:hover{border-color:#78bda6;box-shadow:0 7px 24px #377d6627,0 0 0 2px #8ddcc54d;transform:translateY(-2px)}}
+.glow-card:focus-within{border-color:#69a993;box-shadow:0 0 0 2px #8ddcc550}
+.journey-day{border:1px solid #d4e1dc;border-radius:17px;background:#fff;padding:16px 18px}
+.journey-day-head{display:flex;align-items:center;gap:12px;margin-bottom:16px}
+.journey-day-index{display:grid;place-items:center;width:45px;height:45px;flex-shrink:0;border-radius:13px;background:#e4efe9;color:#2d6b56;font-size:21px;font-weight:800}
+.journey-day-head h2,.cost-section h2{margin:0;font-size:20px;letter-spacing:-.025em;color:#193e35}
+.journey-day-head h2 span{font-size:13px;color:#607d72;font-weight:600}
+.journey-day-head p,.cost-section header p,.cost-day header p{margin:3px 0 0;color:#62766f;font-size:12px;line-height:1.4}
+.journey-map-open{margin-left:auto;border:1px solid #a9ceb9;background:#e4f2ea;border-radius:10px;color:#225b48;min-height:40px;padding:8px 13px;font-weight:750;font-size:13px;white-space:nowrap}
+.journey-map-open:hover{background:#c7e7d7}
+.journey-day-points{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.journey-point{display:flex;align-items:flex-start;gap:12px;min-width:0;border:1px solid #e0e8e4;border-radius:12px;padding:12px;background:#fbfdfc}
+.journey-point-time{display:flex;flex-direction:column;align-items:center;gap:6px;min-width:46px;color:#476d62;font-size:12px;font-variant-numeric:tabular-nums}
+.journey-point-time b{font-size:15px;color:#29624f}
+.journey-point-main{min-width:0;flex:1}.journey-point-main>strong{display:block;font-size:15px;line-height:1.35;color:#183b34}
+.journey-point-main>p{font-size:13px;line-height:1.45;color:#4e635f;overflow-wrap:anywhere;margin:4px 0 8px}
+.journey-point-links{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center}
+.journey-point-links a,.journey-point-links button,.journey-more summary{font-size:12px;font-weight:650;color:#22644f;text-decoration:none;cursor:pointer}
+.journey-point-links button{border:0;background:none;padding:0}
+.journey-point-links a:hover{text-decoration:underline}
+.journey-more{margin-top:7px}.journey-more summary{font-size:12px;color:#59746b}
+.journey-more .note-preview{font-size:12px}.journey-more .note-body{overflow-wrap:anywhere}
+.journey-add{background:none;border:0;color:#28694f;font-size:13px;font-weight:750;padding:10px 0 2px;text-align:left}
+.journey-empty{font-size:13px;color:#60766e;padding:8px 4px;margin:0}
+.journey-day-nav{position:relative;z-index:30;display:flex;gap:10px;align-items:center;padding:8px 16px;background:#f5faf6;border-bottom:1px solid #cfdfd7;overflow-x:auto;min-height:48px;white-space:nowrap}
+.journey-day-nav button{border:1px solid #caddd2;padding:8px 12px;border-radius:9px;background:#fff;color:#31594a;font-size:13px;font-weight:700}
+.journey-day-nav button[aria-current=true]{background:#265c49;color:#fff;border-color:#265c49}
+.journey-day-map.planner-workspace{height:calc(100dvh - 157px)}
+.journey-day-map .places-panel>.panel-head{position:sticky;top:0;background:#f2f6f4;z-index:5;box-shadow:0 4px 9px #182c2417}
+.journey-day-map .days-panel>.panel-head{position:sticky;top:0;z-index:5;background:#f2f6f4}
+.journey-day-map .place-name{font-size:15px!important;color:#1c4035}
+.journey-day-map .place p{font-size:13px!important;color:#465e56;line-height:1.5}
+.journey-day-map .place:hover{background:#e7f2eb;box-shadow:inset 0 0 0 1px #9bc8b2,0 0 12px #9bc8b266}
+.journey-day-map .route-map-summary{padding:9px 12px;margin:0 10px 8px;border-radius:10px;background:#e3f0e8;border:1px solid #b9d7c5;font-size:12px;line-height:1.45;color:#275b45}
+.journey-day-map .route-map-summary b{display:block;font-size:15px;font-variant-numeric:tabular-nums}
+.journey-day-map .route-map-summary small{display:block}
+.journey-cost-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:19px 0}
+.journey-cost-totals>div,.cost-section{border:1px solid #d8e3df;border-radius:15px;background:#fff;padding:17px}
+.journey-cost-totals span,.journey-cost-totals small{display:block;font-size:12px;color:#536e64}
+.journey-cost-totals strong{display:block;font-size:23px;color:#235c45;margin:10px 0;font-variant-numeric:tabular-nums}
+.cost-section{margin-bottom:18px}.cost-section header,.cost-day header{display:flex;align-items:center;gap:12px;justify-content:space-between}
+.cost-section h3{font-size:15px;color:#315b4b;margin:18px 0 8px}
+.cost-reference,.cost-record{display:flex;gap:12px;align-items:start;justify-content:space-between;padding:12px;border:1px solid #dfe8e0;border-radius:10px;margin:8px 0;min-width:0}
+.cost-reference>div:first-child,.cost-record>div{flex:1;min-width:0}
+.cost-reference strong,.cost-record strong{font-size:14px;color:#254c3e}
+.cost-reference p,.cost-record p{font-size:12px;color:#536e64;line-height:1.45;margin:4px 0;overflow-wrap:anywhere}
+.cost-reference a{color:#256c51}.cost-reference>div:last-child{display:grid;gap:6px;justify-items:end}.cost-reference b,.cost-record b{white-space:nowrap;font-size:14px;color:#295d47;font-variant-numeric:tabular-nums}
+.cost-reference button,.cost-record button{background:#e4efe8;border:1px solid #c7ddcf;border-radius:7px;padding:6px 8px;color:#315b47;font-size:12px;font-weight:700}
+.cost-day{border-top:1px solid #e3ebe6;padding:12px 0;margin-top:12px}
+.cost-day header>div{flex:1}.cost-day header>b{font-variant-numeric:tabular-nums;color:#285e47}
+@media(max-width:900px){.journey-day-map.planner-workspace{height:auto;min-height:0}.journey-day-map .places-panel>.panel-head,.journey-day-map .days-panel>.panel-head{top:0}.journey-day-map .map-canvas{min-height:400px}}
+@media(max-width:600px){.journey-intro{align-items:start;flex-direction:column;gap:12px}.journey-intro-count{gap:23px}.journey-day{padding:12px}.journey-day-head{flex-wrap:wrap;gap:8px}.journey-day-head h2 span{display:block}.journey-day-head .journey-map-open{font-size:12px;padding:6px 9px}.journey-day-points{grid-template-columns:1fr}.journey-cost-totals{grid-template-columns:1fr}.cost-section header{flex-wrap:wrap}.cost-reference,.cost-record{flex-wrap:wrap}.cost-reference>div:first-child,.cost-record>div{flex-basis:100%}.cost-reference>div:last-child{justify-items:start}.journey-overview,.journey-costs{padding:18px 12px 40px}}
+@media(prefers-reduced-motion:reduce){.journey-enter{animation:none}.glow-card{transition:none}}
+
+.road-leg-badge{display:block;color:#235b44;background:#e0f0e5;border-radius:6px;padding:4px 6px;font-size:11px;margin:5px 0}.road-leg-list{display:grid;gap:7px;margin:10px 0}.road-leg-list>div{border:1px solid #d6e3dc;border-radius:8px;padding:8px;display:grid;gap:4px;font-size:12px}.road-leg-list b{color:#265b47}.route-dialog-heading{position:sticky;top:0;z-index:5}
+
+/* The Hybrid attribution wraps on phones; keep controls safely above it. */
+.journey-day-map .panel-close-side{width:36px;height:36px;right:10px;top:12px;font-size:21px}
+.journey-day-map .segment-label{padding-right:45px;min-height:42px}
+.journey-day-map .map-category-bar{bottom:34px}
+@media(max-width:600px){
+ .journey-day-map .map-category-bar{bottom:55px}
+ .journey-day-map .panel-close-side{width:42px;height:42px;right:10px;top:10px}
+ .journey-day-nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;padding:7px 10px;overflow:visible;white-space:normal}
+ .journey-day-nav button:first-child{grid-column:1/-1;justify-self:start;font-size:12px;padding:6px 10px}
+ .journey-day-nav button{padding:7px 4px;font-size:12px;white-space:normal;min-width:0}
+}
+
+.planner-workspace.journey-day-map .places-panel .segment-label,.planner-workspace.journey-day-map .days-panel .segment-label{padding-right:62px!important}.journey-day-map .panel-close-side{z-index:6}

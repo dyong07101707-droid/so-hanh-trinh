@@ -21,6 +21,7 @@ export function isPlannerState(value: unknown): value is PlannerState {
     if (!Array.isArray(t.activities) || t.activities.length > 5000 || !t.activities.every(a=>place(a,false))) return false;
     if (t.savedPlaces !== undefined && (!Array.isArray(t.savedPlaces) || t.savedPlaces.length>5000 || !t.savedPlaces.every(a=>place(a,true)))) return false;
     if (!Array.isArray(t.expenses) || t.expenses.length > 5000 || !t.expenses.every((e: unknown) => isObject(e) && id(e.id) && text(e.title,120) && !!(e.title as string).trim() && day(e.date) && Number.isSafeInteger(e.amount) && (e.amount as number) >= 0 && (e.amount as number) <= 1e12 && text(e.note,1000))) return false;
+    if (t.budget !== undefined && (!Array.isArray(t.budget) || t.budget.length > 5000 || !t.budget.every((e: unknown) => isObject(e) && id(e.id) && text(e.title,120) && !!(e.title as string).trim() && day(e.date) && Number.isSafeInteger(e.amount) && (e.amount as number) >= 0 && (e.amount as number) <= 1e12 && text(e.note,1000)))) return false;
     return t.bookings === undefined || (Array.isArray(t.bookings) && t.bookings.length <= 500 && t.bookings.every((b: unknown) => isObject(b) && id(b.id) && ['hotel','flight','transport','other'].includes(b.kind as string) && text(b.title,120) && !!(b.title as string).trim() && text(b.provider,200) && text(b.code,200) && dateTime(b.start) && dateTime(b.end) && (!b.start || !b.end || (b.start as string) <= (b.end as string)) && text(b.note,5000)));
   });
 }

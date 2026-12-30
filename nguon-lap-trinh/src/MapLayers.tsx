@@ -16,7 +16,7 @@ export function MapLayers({ style, historic, location, onError, mapTilerKey, ret
   const timer=useRef<number|undefined>(undefined);
   const tileHandlers=useMemo(()=>{
     const cancel=()=>{if(timer.current!==undefined){window.clearTimeout(timer.current);timer.current=undefined}};
-    const check=()=>{const tiles=Array.from(map.getContainer().querySelectorAll<HTMLImageElement>('img.leaflet-tile'));const loaded=tiles.some(t=>t.classList.contains('leaflet-tile-loaded')&&t.complete&&t.naturalWidth>0);onTileStatus(loaded?'ready':'error')};
+    const check=()=>{const tiles=Array.from(map.getContainer().querySelectorAll<HTMLImageElement>('img.leaflet-tile'));const loaded=tiles.some(t=>!t.src.includes('overlay_bright')&&t.classList.contains('leaflet-tile-loaded')&&t.complete&&t.naturalWidth>0);onTileStatus(loaded?'ready':'error')};
     function delayed(ms:number){cancel();timer.current=window.setTimeout(check,ms)}
     return {loading:()=>delayed(8000),tileload:()=>{cancel();onTileStatus('ready')},tileerror:()=>delayed(1500),load:()=>delayed(400)};
   },[map,onTileStatus]);
