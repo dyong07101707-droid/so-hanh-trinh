@@ -1,15 +1,18 @@
 import { useMemo, useState } from 'react';
 import { routing, ServiceError } from '@maptiler/client';
 import type { Activity } from './Workspace';
+import type { TravelProfile } from './placeMeta';
+import { motorcycleLegs } from './motorcycleRoute';
 
 export type RouteResult = { key: string; points: [number, number][]; km: number; seconds: number };
 export function routeStops(activities: Activity[]) { return activities.filter(a=>a.lat!==null && a.lng!==null).map((a,i)=>({a,i})).sort((x,y)=>x.a.date.localeCompare(y.a.date)||x.i-y.i).map(x=>x.a); }
 export function routeKey(stops: Activity[]) { return JSON.stringify(stops.map(a=>[a.id,a.lat,a.lng,a.date])); }
 export function straightKm(stops: Activity[]) { let km=0; for(let i=1;i<stops.length;i++){const a=stops[i-1],b=stops[i];const r=Math.PI/180,dLat=(b.lat!-a.lat!)*r,dLng=(b.lng!-a.lng!)*r;const h=Math.sin(dLat/2)**2+Math.cos(a.lat!*r)*Math.cos(b.lat!*r)*Math.sin(dLng/2)**2;km+=12742*Math.asin(Math.min(1,Math.sqrt(h)));} return km; }
-export function RouteControls({ activities, apiKey, route, onRoute }: { activities: Activity[]; apiKey: string; route: RouteResult | null; onRoute: (route: RouteResult | null) => void }) {
+export function RouteControls({ activities, apiKey, route, onRoute, profile, onProfile }: { activities: Activity[]; apiKey: string; route: RouteResult | null; onRoute: (route: RouteResult | null) => void; profile:TravelProfile; onProfile:(profile:TravelProfile)=>void }) {
   const stops = useMemo(()=>routeStops(activities),[activities]); const key=routeKey(stops); const current=route?.key===key?route:null;
-  const [profile,setProfile]=useState<'car'|'bicycle'|'pedestrian'>('car');const [loading,setLoading]=useState(false);const [message,setMessage]=useState('');
+  const [loading,setLoading]=useState(false);const [message,setMessage]=useState('');const legs=useMemo(()=>motorcycleLegs(activities),[activities]);
   async function calculate(){
+    if(profile==='motorcycle')return;
     if(!apiKey){setMessage('Hãy nhập khóa MapTiler trong Tùy chọn bản đồ.');return} if(stops.length<2||stops.length>20)return;
     setLoading(true);setMessage('Đang tính tuyến theo đường…');
     try {
@@ -21,5 +24,12 @@ export function RouteControls({ activities, apiKey, route, onRoute }: { activiti
       onRoute({key,points:coordinates,km:summary.totalLength,seconds:summary.totalTime});setMessage('Đã tính tuyến theo đường.');
     } catch(error) {setMessage(error instanceof ServiceError && error.res.status===403?'Không thể dùng khóa hoặc đã hết hạn mức MapTiler.':'Không tìm được tuyến đường. Hãy thử phương tiện hoặc địa điểm khác.');}finally{setLoading(false)}
   }
-  return <section className="route-controls"><strong>Tuyến đường & khoảng cách</strong>{stops.length<2?<p>Thêm ít nhất 2 địa điểm có tọa độ để nối trên bản đồ.</p>:<><p>{stops.length} điểm theo thứ tự ngày và lịch trình. Đường nét đứt: khoảng cách thẳng {straightKm(stops).toFixed(1)} km.</p>{stops.length>20?<p>Chỉ tính tuyến đường cho tối đa 20 điểm; đường thẳng vẫn hiển thị.</p>:<><label>Phương tiện <select value={profile} onChange={e=>{setProfile(e.target.value as typeof profile);onRoute(null)}}><option value="car">Ô tô</option><option value="bicycle">Xe đạp</option><option value="pedestrian">Đi bộ</option></select></label><button onClick={()=>void calculate()} disabled={loading}>{loading?'Đang tính…':'Tính tuyến theo đường'}</button><p>Tọa độ các điểm được gửi đến MapTiler khi bạn bấm tính.</p></>}{current&&<p><strong>Đường đi: {current.km.toFixed(1)} km · khoảng {Math.max(1,Math.round(current.seconds/60))} phút</strong></p>}</>}{message&&<p role="status">{message}</p>}<small>© MapTiler · © OpenStreetMap</small></section>;
+  return <section className="route-controls">
+   <strong>Tuyến đường &amp; khoảng cách</strong>
+   <label className="vehicle-select">Phương tiện <select aria-label="Phương tiện" value={profile} disabled={loading} onChange={e=>{onProfile(e.target.value as TravelProfile);onRoute(null);setMessage('')}}><option value="car">Ô tô</option><option value="motorcycle">Xe máy</option><option value="bicycle">Xe đạp</option><option value="pedestrian">Đi bộ</option></select></label>
+   {stops.length<2?<p>Thêm ít nhất 2 địa điểm có tọa độ để nối trên bản đồ.</p>:<p className="route-summary"><strong>{stops.length} điểm · {straightKm(stops).toFixed(1)} km</strong><span>Khoảng cách thẳng (nét đứt), không phải đường đi.</span></p>}
+   {profile==='motorcycle'?<div className="motorcycle-options"><p>Dẫn đường xe máy qua Google Maps; không dùng tuyến ô tô thay thế.</p>{legs.length>0&&<details><summary>Mở tuyến xe máy theo ngày</summary><div className="motorcycle-legs">{legs.map(leg=><a key={leg.date+'-'+leg.part} href={leg.url} target="_blank" rel="noopener noreferrer"><strong>{leg.date.split('-').reverse().join('/')} · Chặng {leg.part}</strong><span>{leg.from} → {leg.to}</span></a>)}</div><small>Chỉ gồm điểm có GPS; điểm còn lại mở riêng trong danh sách. Kiểm tra biển báo và chế độ xe máy trên Maps.</small></details>}</div>:stops.length>=2&&(stops.length>20?<p>Chỉ tính tuyến đường cho tối đa 20 điểm; đường thẳng vẫn hiển thị.</p>:<><button className="calculate-route" onClick={()=>void calculate()} disabled={loading}>{loading?'Đang tính…':'Tính tuyến theo đường'}</button><p className="route-provider-note">Tọa độ gửi đến MapTiler khi bấm tính.</p></>)}
+   {current&&profile!=='motorcycle'&&<p><strong>Đường đi: {current.km.toFixed(1)} km · khoảng {Math.max(1,Math.round(current.seconds/60))} phút</strong></p>}
+   {message&&<p role="status">{message}</p>}<small>© MapTiler · © OpenStreetMap</small>
+  </section>;
 }
