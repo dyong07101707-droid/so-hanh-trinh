@@ -1,0 +1,5 @@
+# 30/12/2026 — place panel and per-day selector UAT
+
+- Moved route controls into native dialog, with X/Escape and shared profile; separated right panel list from nested scroll. Compact category selection remains synchronized with map.
+- Day selector filters timeline, place list, map markers and route controls; keeps original day numbers and ordering. All restores original list; empty day stays selectable. No data/schema/hosting or access changes.
+- Build and 23 existing unit tests passed. Chromium synthetic data: 1200x600, 1920x1080, 768x600, 390x844, 360x640: list usable, profile sync, Google Maps links, filter days and empty day, reset, popup and horizontal overflow checks. Final mobile checks additionally assert selected-day control remains visible near top of viewport after selection. No real-phone test or real API writes.
