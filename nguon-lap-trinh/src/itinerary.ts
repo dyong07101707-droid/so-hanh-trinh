@@ -1,4 +1,4 @@
-import type { Activity } from './Workspace';
+import type { Activity, Trip } from './Workspace';
 
 /** The array order is the user's chosen order; times do not reorder it. */
 export function moveWithinDay(activities: Activity[], activityId: string, direction: -1 | 1): Activity[] {
@@ -22,4 +22,10 @@ export function moveToDay(activities: Activity[], activityId: string, date: stri
   const insertion = targetIndex < 0 ? remaining.length : targetIndex + 1;
   remaining.splice(insertion, 0, { ...activity, date });
   return remaining;
+}
+
+/** Move a saved point into the end of the chosen day; preserve its identity and metadata. */
+export function scheduleSavedPlace(trip: Trip, place: Activity): Trip|null {
+  if (!trip.savedPlaces?.some(a=>a.id===place.id) || trip.activities.some(a=>a.id===place.id) || place.date<trip.start || place.date>trip.end) return null;
+  return {...trip, savedPlaces:trip.savedPlaces.filter(a=>a.id!==place.id), activities:[...trip.activities,place]};
 }

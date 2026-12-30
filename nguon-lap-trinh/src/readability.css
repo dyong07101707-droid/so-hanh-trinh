@@ -118,3 +118,8 @@
 .planner-workspace .place-list .place .priority-star{background:#fff8e4;border:1px solid #e4d5a8;color:#a76e13;border-radius:9px;padding:0;font-size:23px;display:grid;place-items:center}
 .planner-workspace .place-list .place .priority-star[aria-pressed=true]{background:#ffe3a0;color:#8c5207;border-color:#c78f31}
 @media(max-width:900px){.map-canvas.pin-popup-open .reopen-layers,.map-canvas.pin-popup-open .reopen-places{visibility:hidden}}
+.place-scope {display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 12px;color:#304761;font-size:13px;font-weight:600}
+.place-scope select {min-width:0;max-width:75%;border:1px solid #c7d7e8;border-radius:8px;padding:7px 8px;background:#fff;color:#223a55;font:inherit}
+.reserve-tag,.scheduled-tag {display:inline-block;font-size:12px;font-weight:600;border-radius:6px;padding:3px 7px;margin:4px 0;color:#75501c;background:#fff3d9}
+.scheduled-tag {color:#315f49;background:#e6f3ea}
+.place .add-to-itinerary {display:block;margin:6px 0;padding:7px 10px;border:1px solid #9abbdf;border-radius:8px;color:#164b8b;background:#eaf3ff;font-weight:700;font-size:13px;white-space:normal;text-align:left}
