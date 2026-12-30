@@ -83,3 +83,13 @@
 }
 
 .planner-workspace.journey-day-map .places-panel .segment-label,.planner-workspace.journey-day-map .days-panel .segment-label{padding-right:62px!important}.journey-day-map .panel-close-side{z-index:6}
+
+/* One transport selector for map, timetable and directions. */
+.journey-day-nav .journey-vehicle{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-left:auto;flex-shrink:0;font-size:13px;font-weight:750;color:#31594a}
+.journey-vehicle select{background:#fff;border:1px solid #b8d2c4;border-radius:9px;color:#204b3c;padding:8px 10px;min-height:36px;min-width:104px;font:inherit}
+.journey-day-map .places-panel .place-add-icon{flex-shrink:0;width:34px;height:34px;margin:0;padding:0;display:grid;place-items:center;border:1px solid #bad7c5;background:#e7f4eb;color:#256048;border-radius:9px;cursor:pointer}
+.journey-day-map .places-panel .place-add-icon:hover{background:#cce9d8}
+.journey-day-map .places-panel .panel-head .segment-label{gap:8px;padding-right:53px!important}
+.journey-day-map .places-panel .panel-head .segment-label span{margin-left:auto}
+.route-current-vehicle{font-size:13px;color:#415f54;line-height:1.5}
+@media(max-width:600px){.journey-day-nav button:first-child{grid-column:1;grid-row:1;justify-self:stretch}.journey-day-nav .journey-vehicle{grid-row:1;grid-column:2/-1;margin-left:0;gap:6px;justify-content:flex-end}.journey-vehicle select{min-width:0;min-height:34px;padding:6px}.journey-day-map .places-panel .place-add-icon{width:40px;height:40px}.journey-day-map .places-panel .panel-head .segment-label{padding-right:58px!important}}
