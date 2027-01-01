@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {selectedRoutePlaces,selectedMapsLegs,toggleRoutePlace,reorderRoutePlace} from '../src/routeSelection.ts';
+const p=(id,title,lat,lng,date='2027-01-01',time='')=>({id,title,lat,lng,date,time,address:'Đà Lạt',note:''});
+const pizza=p('pizza','Pizza Củi',11.9596116,108.4445246,'2027-01-01','18:00');
+const lau=p('lau','Lẩu mực lá é Nẫu Ơi',11.9447126,108.4330187,'','');
+const noGps=p('missing','Không GPS',null,null);
+test('selected order spans scheduled and reserve points without changing itinerary or inventing coordinates',()=>{const input=[lau,noGps,pizza],before=JSON.stringify(input);assert.deepEqual(selectedRoutePlaces(['pizza','missing','lau','pizza','deleted'],input).map(p=>p.id),['pizza','lau']);assert.equal(JSON.stringify(input),before);});
+test('choose, reorder, remove and cap selection at 20',()=>{assert.deepEqual(toggleRoutePlace(['pizza'],'lau'),['pizza','lau']);assert.deepEqual(reorderRoutePlace(['pizza','lau'],'lau',-1),['lau','pizza']);assert.deepEqual(toggleRoutePlace(['pizza','lau'],'pizza'),['lau']);assert.equal(toggleRoutePlace(Array.from({length:20},(_,i)=>''+i),'extra').length,20);});
+test('sample Google Maps motorcycle link follows chosen order; all modes supported',()=>{const stops=[pizza,lau];for(const [mode,maps] of [['motorcycle','two-wheeler'],['car','driving'],['bicycle','bicycling'],['pedestrian','walking']]){const urls=selectedMapsLegs(stops,mode);assert.equal(urls.length,1);const url=new URL(urls[0].url);assert.equal(url.searchParams.get('origin'),'11.9596116,108.4445246');assert.equal(url.searchParams.get('destination'),'11.9447126,108.4330187');assert.equal(url.searchParams.get('travelmode'),maps)}});
+test('multi-stop mobile links include every leg once and share the boundary stop',()=>{const points=Array.from({length:10},(_,i)=>p('p'+i,'P'+i,11+i/100,108.4));const links=selectedMapsLegs(points,'motorcycle');assert.deepEqual(links.map(x=>[x.from,x.to]),[['P0','P4'],['P4','P8'],['P8','P9']]);assert(new URL(links[0].url).searchParams.get('waypoints').split('|').length===3);});

@@ -154,3 +154,25 @@
 
 @media(min-width:1351px){.journey-map-tools .route-map-legend{max-width:470px}}
 @media(max-width:600px){.journey-day-nav{grid-template-columns:repeat(3,minmax(0,1fr));grid-template-areas:none}.journey-day-tabs{display:contents}.journey-day-tabs>button:first-child{grid-column:1;grid-row:1;justify-self:stretch}.journey-day-tabs>button:not(:first-child){grid-row:2;grid-column:auto}.journey-day-nav .journey-vehicle{grid-area:auto;grid-row:1;grid-column:2/-1}.journey-map-tools{grid-area:auto;grid-row:3;grid-column:1/-1}}
+
+/* The inline route selector does not change trip data or obscure the map. */
+.route-select{min-width:0;flex:0 1 auto;position:relative;color:#244c3d}
+.route-select-bar{display:flex;flex-wrap:wrap;gap:5px}
+.route-select button,.route-pin-toggle{border:1px solid #bad7c5;border-radius:8px;background:#f5fbf7;color:#256048;font:inherit;font-size:12px;font-weight:750;padding:7px 10px;cursor:pointer}
+.route-select button[aria-pressed=true],.route-pin-toggle[aria-pressed=true]{background:#265e49;color:white}
+.route-select button:disabled{opacity:.45;cursor:not-allowed}
+.route-select-editor{position:absolute;top:calc(100% + 7px);right:0;width:min(380px,90vw);max-height:min(60dvh,490px);overflow:auto;background:#fff;border:1px solid #c3d9cd;box-shadow:0 8px 28px #183d3160;border-radius:12px;padding:12px;z-index:100;display:grid;gap:8px}
+.route-select-editor p{font-size:12px;margin:0;line-height:1.4}
+.route-select-editor input[aria-label]{width:100%;padding:9px;border:1px solid #bad7c5;border-radius:8px;font:inherit;box-sizing:border-box}
+.route-selection-order{list-style:none;padding:0;margin:0;display:grid;gap:5px}.route-selection-order li{display:flex;justify-content:space-between;align-items:center;gap:6px;background:#edf6ee;border-radius:7px;padding:6px;font-size:12px}.route-selection-order li>div{display:flex;gap:3px;flex-shrink:0}.route-selection-order button{padding:5px 8px}
+.route-choice-list{display:grid;gap:4px;max-height:220px;overflow:auto}
+.route-choice{display:flex;align-items:center;gap:9px;padding:6px;border-radius:6px;border:1px solid #e4eee7;cursor:pointer}.route-choice span{display:grid;gap:3px;min-width:0}.route-choice b{font-size:12px}.route-choice small{font-size:11px;color:#60746a;overflow-wrap:anywhere}
+.route-choice input{width:18px;height:18px;flex:none;accent-color:#265e49}
+.route-selection-done{background:#265e49!important;color:#fff!important}
+.route-quick-links{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.route-quick-links a{font-size:12px;font-weight:750;background:#fff;border:1px solid #b0d0bc;border-radius:8px;padding:6px 9px;color:#245f48;text-decoration:none}
+.selected-route-marker span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:3px solid white;box-sizing:border-box;background:#1768d1;color:white;font-size:17px;font-weight:800;box-shadow:0 2px 6px #152d2490}
+@media(max-width:600px){.route-select{flex:1 1 100%}.route-select-editor{position:relative;top:0;right:0;max-height:55dvh;width:100%;box-sizing:border-box;margin-top:5px}.route-select-bar button{min-height:34px}.route-select-editor button{min-height:32px}}
+
+/* Keep route selection legible inside inherited place-list button styles. */
+.places-panel .route-pin-toggle[aria-pressed=true],.readable-popup .route-pin-toggle[aria-pressed=true]{color:#fff!important;background:#265e49!important;border-color:#265e49!important}
